@@ -1,0 +1,36 @@
+# Clash 配置文件
+# 节点：113.125.153.212:18080
+# 用户名：FB78F052
+# 密码：1FC7218E91E0
+
+port: 7890
+socks-port: 7891
+allow-lan: true
+mode: Rule
+log-level: info
+external-controller: 0.0.0.0:9090
+
+proxies:
+  - name: "CN-SOCKS5-113.125.153.212"
+    type: socks5
+    server: 113.125.153.212
+    port: 18080
+    username: FB78F052
+    password: 1FC7218E91E0
+
+  - name: "CN-HTTP-113.125.153.212"
+    type: http
+    server: 113.125.153.212
+    port: 18080
+    username: FB78F052
+    password: 1FC7218E91E0
+
+proxy-groups:
+  - name: "PROXY"
+    type: select
+    proxies:
+      - "CN-SOCKS5-113.125.153.212"
+      - "CN-HTTP-113.125.153.212"
+
+rules:
+  - MATCH,PROXY
